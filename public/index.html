@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Viu Stream</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+<video id="video" controls autoplay></video>
+
+<script>
+  const video = document.getElementById("video");
+
+  const ORIGINAL_M3U8 =
+    "https://d1k2us671qcoau.cloudfront.net/vodapi/vuclip_bp.m3u8?vid=1166240557&layer=P2/video/66f60a71-8966-4c04-b18c-cf3370fdca16/vid_240p_V20250328082819.m3u8&area_id=1000&lang_id=8&ts=202512291330&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMWsydXM2NzFxY29hdS5jbG91ZGZyb250Lm5ldC92b2RhcGkvKiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc2NzAwNDIxOX19fV19&Signature=YSTqLbFDiTCEjSi8ek7JKlKz9rteWj41JjbV~haYBYrO7q4wUVpvVstyhjlc4Uhqc~jC6Uec3OoEWaxu0VYwzQlixPeZBaOp8PGY2Tl3g448YPjeNiOkX2JPnor6K6IxEo0XOhUYCQGSajWxz3zydO2zriGJstMDwOwyu4jYu1Ixvlor6nXeED7boWMeluyKZhZ-clHLUd6FOrEQY5mlabpuOoGWD4uTAOg5AaePjuMtamKVD-90D4-jBNiZe4PWwwtJWpoJZn2lm6eb9eSOa2AlnVbc0QHnEmWapNAZIXqhwdjHRK1YOhbCGA8bhLIpCvOKBt1a-z84YWl1nYfrmQ__&Key-Pair-Id=APKAJ6Z4RF5IYK7Y3SQQ";
+
+  const PROXY_URL =
+    "/proxy?url=" + encodeURIComponent(ORIGINAL_M3U8);
+  if (Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(PROXY_URL);
+    hls.attachMedia(video);
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = PROXY_URL;
+  }
+</script>
+
+</body>
+</html>
